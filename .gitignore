@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.pytest_cache/
+# real emails contain personal data: never commit them
+data/emails/real/*.eml
+results/*.csv
