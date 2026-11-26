@@ -1,0 +1,21 @@
+From: System Admin <admin@patch-deploy.org>
+To: analyst@company.local
+Subject: Mandatory Endpoint Update
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0640744203402314310=="
+
+--===============0640744203402314310==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Run the attached script to complete your workstation update.
+
+--===============0640744203402314310==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="update_patch.ps1"
+MIME-Version: 1.0
+
+QkVOSUdOIFRFU1QgUEFZTE9BRCBGT1IgUEhJU0hUUklBR0UgTEFCIC0gTk9UIE1BTFdBUkU=
+
+--===============0640744203402314310==--

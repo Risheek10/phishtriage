@@ -1,0 +1,22 @@
+From: IT Helpdesk <helpdesk@corp-portal.net>
+To: analyst@company.local
+Subject: Urgent: VPN Password Expiring
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============0262292884926472334=="
+
+--===============0262292884926472334==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Reset your password here: http://192.168.1.50/vpn-login
+
+--===============0262292884926472334==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Reset your password: <a href=3D"http://192.168.1.50/vpn-login">VPN Portal<=
+/a></p>
+
+--===============0262292884926472334==--

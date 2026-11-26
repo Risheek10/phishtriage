@@ -8,3 +8,5 @@ __pycache__/
 # real emails contain personal data: never commit them
 data/emails/real/*.eml
 results/*.csv
+
+results/*.eml
