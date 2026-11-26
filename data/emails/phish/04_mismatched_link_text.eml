@@ -1,0 +1,22 @@
+From: Account Team <team@cloud-alerts.net>
+To: analyst@company.local
+Subject: Action Required: Review Security Settings
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6850852933543701638=="
+
+--===============6850852933543701638==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Review your settings.
+
+--===============6850852933543701638==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Go to <a href=3D"https://evil-harvest.net/auth">https://microsoft.com/secu=
+rity</a></p>
+
+--===============6850852933543701638==--

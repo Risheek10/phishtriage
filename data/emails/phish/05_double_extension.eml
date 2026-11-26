@@ -1,0 +1,21 @@
+From: Accounts Payable <ap@vendor-billing.org>
+To: analyst@company.local
+Subject: Overdue Invoice #88412
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3915950252897039017=="
+
+--===============3915950252897039017==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please see the attached invoice.
+
+--===============3915950252897039017==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+MIME-Version: 1.0
+
+QkVOSUdOIFRFU1QgUEFZTE9BRCBGT1IgUEhJU0hUUklBR0UgTEFCIC0gTk9UIE1BTFdBUkU=
+
+--===============3915950252897039017==--
