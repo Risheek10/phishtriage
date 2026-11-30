@@ -1,4 +1,5 @@
 """P1: DKIM parsing, canonicalization and body hash."""
+import re
 from .models import ParsedEmail
 
 ########################################################################################################
@@ -32,15 +33,32 @@ def parse_dkim_signature(value: str) -> dict:
         raise ValueError(f"Missing required DKIM tags: {missing}")
 
     return tags
-########################################################################################################
 
+
+# M1-3/M1-4: canonicalize the body (relaxed: squash spaces, strip line ends + trailing blank lines)...
 def canonicalize_body(body: bytes, method: str) -> bytes:
     """method is "simple" or "relaxed"."""
-    raise NotImplementedError
+    body = body.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")     # lines end w CRLF
+
+    if method == "relaxed":
+        lines = body.split(b"\r\n")
+        lines = [re.sub(rb"[ \t]+", b" ", line).rstrip(b" \t") for line in lines]
+        body = b"\r\n".join(lines).rstrip(b"\r\n")      # dropping trailing empty line
+        return body + b"\r\n" if body else b""
+
+    raise NotImplementedError("simple body canonicalization is M1-4")
 
 
+# M1-3/M1-4: canonicalize one header (relaxed: lowercase name, unfold, squash spaces)...
 def canonicalize_header(name: str, value: str, method: str) -> bytes:
-    raise NotImplementedError
+    if method == "relaxed":
+        name = name.strip().lower()
+        value = value.replace("\r", "").replace("\n", "")
+        value = re.sub(r"[ \t]+", " ", value)       # runs of spaces/tabs->one space
+        value = value.strip(" \t")      # trimming ends
+        return f"{name}:{value}\r\n".encode("latin-1")      # str->bytes
+    raise NotImplementedError("simple header canonicalization is M1-4")
+########################################################################################################
 
 
 def body_hash_ok(parsed: ParsedEmail, sig_tags: dict) -> bool:
