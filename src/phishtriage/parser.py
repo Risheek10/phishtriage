@@ -139,7 +139,7 @@ def parse_eml(path: str) -> ParsedEmail:
     msg = BytesParser(policy=policy.default).parsebytes(raw)
 
 
-    _, from_addr = parseaddr(str(msg.get("From", "")))
+    from_name, from_addr = parseaddr(str(msg.get("From", "")))
     reply_to_raw = msg.get("Reply-To")
     reply_to = parseaddr(str(reply_to_raw))[1] if reply_to_raw else None
     subject = str(msg.get("Subject", ""))
@@ -149,6 +149,7 @@ def parse_eml(path: str) -> ParsedEmail:
         raw_headers=raw_headers,
         raw_body=raw_body,
         from_addr=from_addr.lower(),
+        from_name=from_name,
         reply_to=reply_to.lower() if reply_to else None,
         subject=subject,
         urls=_extract_urls(msg),

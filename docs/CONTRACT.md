@@ -3,7 +3,7 @@ Agree on this on day 2, then do not change without telling everyone.
 All shared data types live in src/phishtriage/models.py.
 
 ## Data types
-- ParsedEmail: path, raw_headers (list of (name, value) in original order), raw_body (bytes), from_addr, reply_to, subject, urls (list of {text, href}), attachments (list of {filename, content_type, sha256, size}), dkim_headers (list of raw DKIM Signature header values)
+- ParsedEmail: path, raw_headers (list of (name, value) in original order), raw_body (bytes), from_addr, from_name (display name, "" if none), reply_to, subject, urls (list of {text, href}), attachments (list of {filename, content_type, sha256, size}), dkim_headers (list of raw DKIM Signature header values)
 - DkimResult: status ("pass", "fail", "none", "error"), failed_step (None, "parse", "body_hash", "dns", "signature"), domain, selector, details (dict with anything useful for the dashboard)
 - Finding: module, severity ("info", "low", "medium", "high"), points (int, added to risk), reason (plain English sentence)
 - Verdict: score (0 to 100), level ("Benign", "Suspicious", "Malicious"), reasons (list of str), suggested_action (str), dkim (DkimResult)
