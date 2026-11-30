@@ -16,7 +16,8 @@ def analyze_sender(parsed: ParsedEmail) -> list[Finding]:
     """Check for From vs Reply-To mismatches and display-name brand spoofing."""
     findings: list[Finding] = []
 
-    display_name, from_addr = parseaddr(parsed.from_addr or "")
+    display_name = parsed.from_name
+    _, from_addr = parseaddr(parsed.from_addr or "")
     _, reply_to_addr = parseaddr(parsed.reply_to or "")
 
     from_domain = _get_email_domain(from_addr)
