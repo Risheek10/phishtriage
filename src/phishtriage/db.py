@@ -1,13 +1,43 @@
 """P4: SQLite storage."""
-
+import json
+import sqlite3
+from pathlib import Path
 
 def init_db(path: str = "phishtriage.db"):
-    raise NotImplementedError
+    conn = sqlite3.connect(path)
+    cur = conn.cursor()
+
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS results (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            data TEXT NOT NULL
+        )
+    """)
+
+    conn.commit()
+    conn.close()
 
 
 def save_result(path: str, verdict) -> None:
-    raise NotImplementedError
+    conn = sqlite3.connect("phishtriage.db")
+    cur = conn.cursor()
+
+    cur.execute(
+        "INSERT INTO results (data) VALUES (?)",
+        (json.dumps(verdict),)
+    )
+
+    conn.commit()
+    conn.close()
 
 
 def list_results() -> list:
-    raise NotImplementedError
+    conn = sqlite3.connect("phishtriage.db")
+    cur = conn.cursor()
+
+    cur.execute("SELECT data FROM results")
+    rows = cur.fetchall()
+
+    conn.close()
+
+    return [json.loads(row[0]) for row in rows]
