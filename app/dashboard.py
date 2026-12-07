@@ -1,4 +1,5 @@
 """P4: Streamlit dashboard. Run with: streamlit run app/dashboard.py"""
+import tempfile
 import streamlit as st
 import pandas as pd
 import sys
@@ -55,6 +56,7 @@ if uploaded_file:
 
     except Exception as e:
         st.error(f"Analysis failed: {e}")
+        st.exception(e)
 
 st.divider()
 
