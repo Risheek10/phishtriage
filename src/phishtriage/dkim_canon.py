@@ -4,7 +4,7 @@ from .models import ParsedEmail
 import base64
 import hashlib
 
-########################################################################################################
+
 REQUIRED_TAGS = ("v", "a", "b", "bh", "d", "h", "s")
 
 
@@ -72,16 +72,62 @@ def canonicalize_header(name: str, value: str, method: str) -> bytes:
         return f"{name}:{value}\r\n".encode("latin-1")      # no changes
 
     raise ValueError(f"Unknown canonicalization method: {method!r}")
-########################################################################################################
 
 
-#def _canon_methods(sig_tags: dict) -> tuple[str, str]:
-# M1-5 Body hash: compute SHA256 of canonical body and compare with bh...
+# M1-5/M1-6: read c= -> (header method, body method)...
+def _canon_methods(sig_tags: dict) -> tuple[str, str]:
+    """c= is 'header/body'. Missing c= means simple/simple. If only one is given, body is simple."""
+    parts = sig_tags.get("c", "simple/simple").lower().split("/")
+    header_method = parts[0]
+    body_method = parts[1] if len(parts) > 1 else "simple"
+    return header_method, body_method
+
+
+# M1-5: body hash -> canonicalize body, SHA-256, base64, compare with bh=...
 def body_hash_ok(parsed: ParsedEmail, sig_tags: dict) -> bool:
-    raise NotImplementedError
+    if sig_tags.get("a", "").lower() != "rsa-sha256":
+        raise ValueError(f"Unsupported DKIM algorithm: {sig_tags.get('a')!r}")
+
+    _, body_method = _canon_methods(sig_tags)
+    canonical = canonicalize_body(parsed.raw_body, body_method)
+
+    if "l" in sig_tags:     # opt body len limit
+        canonical = canonical[:int(sig_tags["l"])]
+
+    computed = base64.b64encode(hashlib.sha256(canonical).digest()).decode()
+    return computed == sig_tags["bh"]
 
 
-# M1-6 Build the signed data: select headers by h tag (bottom up for duplicates) and the DKIM header with empty b value (pair with P2)...
+# M1-6: find the raw DKIM-Signature header that these tags came from...
+def _find_dkim_header(parsed: ParsedEmail, sig_tags: dict) -> tuple[str, str]:
+    """Returns (name, value) of the DKIM-Signature header whose b= matches sig_tags."""
+    for name, value in parsed.raw_headers:
+        if name.strip().lower() == "dkim-signature":
+            if parse_dkim_signature(value).get("b") == sig_tags["b"]:
+                return name, value
+    raise ValueError("DKIM-Signature header not found")
+
+
+# M1-6: build the exact bytes the sender signed (h= headers + DKIM header with empty b=)...
 def build_signed_data(parsed: ParsedEmail, sig_tags: dict) -> bytes:
     """Canonical signed headers (chosen by the h tag) plus the DKIM Signature header with an empty b value."""
-    raise NotImplementedError
+    header_method, _ = _canon_methods(sig_tags)
+
+    # every pos of each header name -> top to bottom
+    positions = {}
+    for i, (name, value) in enumerate(parsed.raw_headers):
+        positions.setdefault(name.strip().lower(), []).append(i)
+
+    out = b""
+    for wanted in sig_tags["h"].split(":"):
+        wanted = wanted.strip().lower()
+        if positions.get(wanted):
+            i = positions[wanted].pop()
+            name, value = parsed.raw_headers[i]
+            out += canonicalize_header(name, value, header_method)
+
+    # DKIM signature header w the b= value removed
+    dkim_name, dkim_value = _find_dkim_header(parsed, sig_tags)
+    dkim_value = re.sub(r"(^|;)(\s*b\s*=)[^;]*", r"\1\2", dkim_value)
+    out += canonicalize_header(dkim_name, dkim_value, header_method)[:-2]   # drop ending \r\n
+    return out
