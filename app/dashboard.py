@@ -56,7 +56,7 @@ if uploaded_file:
 
     except Exception as e:
         st.error(f"Analysis failed: {e}")
-        st.exception(e)
+        
 
 st.divider()
 

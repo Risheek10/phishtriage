@@ -1,4 +1,5 @@
 """P4: SQLite storage."""
+from dataclasses import asdict, is_dataclass
 import json
 import sqlite3
 from pathlib import Path
@@ -24,7 +25,7 @@ def save_result(path: str, verdict) -> None:
 
     cur.execute(
         "INSERT INTO results (data) VALUES (?)",
-        (json.dumps(verdict),)
+        (json.dumps(asdict(verdict) if is_dataclass(verdict) else verdict, default=str),)
     )
 
     conn.commit()
