@@ -17,6 +17,7 @@ class ParsedEmail:
     raw_headers: list = field(default_factory=list)   # list of (name, value), original order
     raw_body: bytes = b""
     from_addr: str = ""
+    from_name: str = ""
     reply_to: Optional[str] = None
     subject: str = ""
     urls: list = field(default_factory=list)          # {"text": ..., "href": ...}

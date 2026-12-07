@@ -1,0 +1,37 @@
+From: Microsoft Security <alert@totally-not-ms.com>
+To: analyst@company.local
+Subject: CRITICAL: Account Compromise Detected
+Reply-To: harvest@attacker-drop.net
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2595577306392582173=="
+
+--===============2595577306392582173==
+Content-Type: multipart/alternative;
+ boundary="===============2324368675518279252=="
+
+--===============2324368675518279252==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Verify your login immediately at https://micros0ft.com/login and open the att=
+ached report.
+
+--===============2324368675518279252==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Verify immediately: <a href=3D"https://micros0ft.com/login">https://micros=
+oft.com/security</a></p>
+
+--===============2324368675518279252==--
+
+--===============2595577306392582173==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Security_Incident_Report.docm"
+MIME-Version: 1.0
+
+QkVOSUdOIFRFU1QgUEFZTE9BRCBGT1IgUEhJU0hUUklBR0UgTEFCIC0gTk9UIE1BTFdBUkU=
+
+--===============2595577306392582173==--
