@@ -1,10 +1,10 @@
-PhishTriage
+# PhishTriage
 
-PhishTriage is our final project for COMP-4670 (Network Security) at the University of Windsor. It is a local Python tool that takes a .eml file, verifies its DKIM signature, and scans the email for common phishing signs. Instead of just blocking an email without saying why, it gives a score from 0 to 100 and lists the exact reasons it was flagged in a Streamlit web app.
+**PhishTriage** is our final project for **COMP-4670 (Network Security) at the University of Windsor**. It is a local Python tool that takes a .eml file, verifies its DKIM signature, and scans the email for common phishing signs. Instead of just blocking an email without saying why, it gives a score from 0 to 100 and lists the exact reasons it was flagged in a Streamlit web app.
 
 For the cryptography part, we implemented RFC 6376 DKIM verification ourselves instead of importing a pre-built DKIM library. We only used dnspython to fetch the public key from DNS and Python's cryptography library for the base RSA verification math.
 
-Team
+## Team Members:
 
 Taylor Moss (P1): .eml parsing, extracting headers/links/attachments, and RFC 6376 canonicalization
 
@@ -14,7 +14,7 @@ Risheek Jayakumar (P3): URL, attachment, and sender checks, synthetic phishing d
 
 Naz Serrano (P4): Risk scoring engine, SQLite database logging, and the Streamlit dashboard
 
-What It Does
+## What It Does
 
 When you upload a .eml file in the dashboard, src/phishtriage/pipeline.py runs it through four steps:
 
@@ -26,7 +26,7 @@ Content and Sender Checks (url_analysis.py, attachment_analysis.py, sender_check
 
 Scoring and Dashboard (pipeline.py, db.py, app/dashboard.py): Combines the DKIM result and Module 3 flags into a 0–100 score (Benign, Suspicious, or Malicious), saves the result to a local SQLite database, and displays everything in Streamlit.
 
-Project Files
+## Project Files
 
 phishtriage/
 ├── app/dashboard.py                    # Streamlit UI
@@ -40,10 +40,10 @@ phishtriage/
 │   ├── sender_checks.py                # P3
 │   ├── pipeline.py                     # Main pipeline + scoring
 │   └── db.py                           # P4 SQLite storage
-└── tests/                              # pytest unit tests (52+ tests)
+└── tests/                              # pytest unit tests (60+ tests)
 
 
-Setup
+## Setup
 
 Requires Python 3.10+ and an internet connection (for live DNS lookups).
 
@@ -54,9 +54,9 @@ pip install -r requirements.txt
 
 Main packages used: streamlit, pandas, dnspython, cryptography, and pytest.
 
-How to Run
+## How to Run
 
-Make sure src is in your PYTHONPATH when running Streamlit.
+Make sure src is in your **PYTHONPATH** when running Streamlit.
 
 Windows (PowerShell):
 
@@ -71,7 +71,7 @@ PYTHONPATH=src streamlit run app/dashboard.py
 
 Open http://localhost:8501 in your browser and upload a .eml file.
 
-Testing
+## Testing
 
 You don't need real phishing emails to test the dashboard. We included 10 synthetic .eml files in data/emails/phish/:
 
@@ -79,17 +79,19 @@ You don't need real phishing emails to test the dashboard. We included 10 synthe
 
 10_live_demo_phish.eml combines multiple tricks and scores 100 (Malicious).
 
-To run the unit tests:
+## To run the unit tests:
 
 pytest
 
 
 All 60+ tests should pass.
 
-Notes / Limitations
+## Limitations and Future Work
 
 Live DKIM checks need an active internet connection for DNS lookups.
 
 Very old .eml files can fail DKIM if the sender already rotated or deleted their old DNS public key.
 
 Right now the tool only checks DKIM and doesn't check SPF or DMARC.
+
+Implement an entire inbox scan instead of manually uploading a single .eml file.
