@@ -28,6 +28,7 @@ Scoring and Dashboard (pipeline.py, db.py, app/dashboard.py): Combines the DKIM 
 
 ## Project Files
 
+```text
 phishtriage/
 ├── app/dashboard.py                    # Streamlit UI
 ├── data/emails/phish/                  # 10 synthetic phishing .eml files
