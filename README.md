@@ -42,7 +42,7 @@ phishtriage/
 │   ├── pipeline.py                     # Main pipeline + scoring
 │   └── db.py                           # P4 SQLite storage
 └── tests/                              # pytest unit tests (60+ tests)
-
+```
 
 ## Setup
 
