@@ -47,7 +47,7 @@ Setup
 
 Requires Python 3.10+ and an internet connection (for live DNS lookups).
 
-git clone <the-repo-url>
+git clone https://github.com/Risheek10/phishtriage
 cd phishtriage
 pip install -r requirements.txt
 
